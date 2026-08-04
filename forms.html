@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottom Navigation</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+</head>
+<body class="bg-blue-600 min-h-screen flex justify-center items-center p-5">
+    <!-- Navigation -->
+    <div class="bg-zinc-900 rounded-t-xl rounded-b-3xl w-full max-w-2xl p-4">
+        <div class="flex justify-between items-center">
+
+            <!-- Wallet -->
+            <div class="nav-item flex-col items-center text-white cursor-pointer">
+                <i class="fa-solid fa-wallet text-2xl"></i>
+                <p class="mt-1 text-xl font-bold">
+                    Wallets
+                </p>
+            </div>
+
+            <!-- History -->
+            <div class="nav-item flex-col items-center text-gray-500 hover:text-white cursor-pointer">
+                <i class="fa-solid fa-clock-rotate-left text-2xl"></i>
+                <p class="mt-1 text-xl font-bold">
+                    History
+                </p>
+            </div>
+
+            <!-- Swap -->
+            <div class="nav-item flex-col items-center text-gray-500 hover:text-white cursor-pointer">
+                <i class="fa-solid fa-right-left text-2xl"></i>
+                <p class="mt-2 text-xl font-bold">
+                    Swap
+                </p>
+            </div>
+
+            <!-- Coins -->
+            <div class="nav-item flex-col items-center text-gray-500 hover:text-white cursor-pointer">
+                <i class="fa-solid fa-circle-info text-2xl"></i>
+                <p class="mt-2 text-xl font-bold">
+                    Coins
+                </p>
+            </div>
+
+            <!-- More -->
+            <div class="nav-item flex-col items-center text-gray-500 hover:text-white  cursor-pointer">
+                <i class="fa-solid fa-grip text-2xl"></i>
+
+                <p class="mt-1 text-xl font-bold">
+                    More
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+        const items =document.querySelectorAll(".nav-item");
+items.forEach(item => {
+    item.addEventListener("click", function(){
+        items.forEach(i=>{
+            i.classList.remove("text-white");
+            i.classList.add("text-gray-500");
+        });
+        this.classList.remove("text-gray-500");
+        this.classList.add("text-white");
+    });
+});
+    </script>
+
+</body>
+</html>
